@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASAN Locked Accounts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header with floating animation */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            animation: floatHeader 3s ease-in-out infinite;
+        }
+        
+        @keyframes floatHeader {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .logo {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: spinLogo 20s linear infinite, glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes spinLogo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073; }
+            to { text-shadow: 0 0 15px #fff, 0 0 25px #ff4da6, 0 0 35px #ff4da6; }
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffd700, #ff8c00, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: titlePulse 2s infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: fadeIn 2s ease;
+        }
+        
+        /* Search Container */
+        .search-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: slideIn 1s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .search-icon {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+            animation: searchPulse 2s infinite;
+        }
+        
+        @keyframes searchPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255,107,107,0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 10px 25px rgba(255,107,107,0.6); }
+        }
+        
+        .search-icon:hover {
+            transform: rotate(360deg);
+            background: linear-gradient(45deg, #ee5a52, #ff6b6b);
+        }
+        
+        .search-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .search-input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255,107,107,0.5);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .search-hint {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+        
+        /* Table Container with horizontal scroll */
+        .table-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            position: relative;
+            animation: tableAppear 1.5s ease;
+        }
+        
+        @keyframes tableAppear {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .table-wrapper {
+            min-width: 1200px;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        /* Custom scrollbar */
+        .table-wrapper::-webkit-scrollbar {
+            height: 12px;
+        }
+        
+        .table-wrapper::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ee5a52, #ff6b6b);
+        }
+        
+        .customer-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+        
+        .customer-table th {
+            background: linear-gradient(45deg, rgba(255,107,107,0.8), rgba(238,90,82,0.8));
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            white-space: nowrap;
+            animation: headerGlow 3s infinite alternate;
+        }
+        
+        @keyframes headerGlow {
+            from { box-shadow: 0 5px 15px rgba(255,107,107,0.4); }
+            to { box-shadow: 0 5px 25px rgba(255,107,107,0.8); }
+        }
+        
+        .customer-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1rem;
+            white-space: nowrap;
+            animation: rowSlide 0.5s ease forwards;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        @keyframes rowSlide {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .customer-table tr {
+            transition: all 0.3s ease;
+            animation: fadeInRow 0.5s ease forwards;
+        }
+        
+        @keyframes fadeInRow {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .customer-table tr:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .status-lock {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255,0,0,0.3);
+            animation: lockPulse 2s infinite;
+        }
+        
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .page-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            min-width: 60px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .page-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: #ff6b6b;
+        }
+        
+        .page-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-color: #ff6b6b;
+            box-shadow: 0 8px 20px rgba(255,107,107,0.5);
+            transform: translateY(-5px);
+        }
+        
+        .page-info {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            animation: infoFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes infoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Results info */
+        .results-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite linear;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Slide indicator */
+        .slide-indicator {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: slideHint 2s infinite;
+        }
+        
+        @keyframes slideHint {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(-10px); }
+        }
+        
+        .slide-arrow {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            animation: arrowBlink 1.5s infinite;
+        }
+        
+        @keyframes arrowBlink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            .search-container {
+                padding: 15px;
+            }
+            
+            .search-input {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .search-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+            
+            .page-btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+                min-width: 50px;
+            }
+            
+            .page-info {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">🔒</div>
+            <h1 class="title">PAYED ID VIEW</h1>
+            <p class="subtitle">Locked Customer Accounts Management System</p>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <div class="search-icon" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search by Customer ID, Name, or Username (e.g., nj-32, band0012, hsbn11470)">
+            </div>
+            <div class="search-hint">
+                <i class="fas fa-lightbulb"></i> Search by ID (nj-32), Name (Basani), or Username (band0012)
+            </div>
+        </div>
+        
+        <div class="results-info" id="resultsInfo">
+            Showing all 91 locked customer accounts
+        </div>
+        
+        <div class="table-container">
+            <div class="slide-indicator">
+                <div class="slide-arrow">←</div>
+                <div class="slide-arrow">←</div>
+                <div class="slide-arrow">←</div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="customer-table" id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>SN</th>
+                            <th>Cust ID</th>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Package</th>
+                            <th>Mobile</th>
+                            <th>Exp Date</th>
+                            <th>Last Logout</th>
+                            <th>Created</th>
+                            <th>Area</th>
+                            <th>POP</th>
+                            <th>Group</th>
+                            <th>Net Bill</th>
+                            <th>Bill Cycle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be loaded here -->
+        </div>
+        
+        <div class="page-info" id="pageInfo">
+            <!-- Page info will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Complete customer data with all 91 entries
+        const customerData = [
+            {sn: 1, custId: "band0008", username: "band0008", name: "Basani", package: "P-1_10M_500TK-L3", mobile: "01626792656", expDate: "2025-11-20", lastLogout: "2025-12-11 09:04:16", created: "2025-04-12", area: "Basani Bandia Dakhin Para", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 2, custId: "band0011", username: "band0011", name: "Muklej", package: "P-1_10M_500TK-L3", mobile: "01756102137", expDate: "2025-12-20", lastLogout: "2025-12-11 06:17:52", created: "2025-05-08", area: "Bonka Bazar Uttara Pase", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 3, custId: "band0015", username: "band0015", name: "Shonto", package: "P-1_10M_500TK-L3", mobile: "01741331040", expDate: "2025-12-20", lastLogout: "2025-12-11 10:06:37", created: "2025-05-12", area: "Bonka", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 4, custId: "band0021", username: "band0021", name: "Razaul Karim", package: "P-1_10M_500TK-L3", mobile: "01859629685", expDate: "2025-12-20", lastLogout: "2025-12-10 23:26:15", created: "2025-06-01", area: "Borait. Thakur barir more", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 5, custId: "band0022", username: "band0022", name: "Kobir", package: "P-1_10M_500TK-L3", mobile: "01732994616", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:08", created: "2025-06-05", area: "Bogajan bazarer poschim pashe", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 6, custId: "band0036", username: "band0036", name: "Hanif", package: "P-1_10M_500TK-L3", mobile: "01327959041", expDate: "2025-12-20", lastLogout: "2025-12-10 23:22:46", created: "2025-07-10", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 7, custId: "band0037", username: "band0037", name: "Mujibur Rahman Nijuri", package: "P-1_10M_500TK-L3", mobile: "01826064055", expDate: "2025-11-20", lastLogout: "2025-12-11 12:32:03", created: "2025-07-15", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 8, custId: "band0041", username: "band0041", name: "Mitul Khan", package: "P-1_10M_500TK-L3", mobile: "01790585052", expDate: "2025-12-20", lastLogout: "2025-12-11 11:07:32", created: "2025-07-24", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 9, custId: "band0050", username: "band0050", name: "Taijuddin", package: "P-1_10M_500TK-L3", mobile: "01816965859", expDate: "2025-12-20", lastLogout: "2025-12-11 03:17:16", created: "2025-08-06", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 10, custId: "band0065", username: "band0065", name: "Iti", package: "P-1_10M_500TK", mobile: "01727697867", expDate: "2025-11-20", lastLogout: "2025-11-15 21:08:48", created: "2025-08-31", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 11, custId: "band0070", username: "band0070", name: "Forid", package: "P-1_10M_500TK-L3", mobile: "01308487659", expDate: "2025-12-20", lastLogout: "2025-12-11 07:06:19", created: "2025-09-07", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 12, custId: "hsbn10198", username: "nj-485", name: "nj-485", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 08:40:48", created: "2024-08-06", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 13, custId: "hsbn1051", username: "nj-73", name: "Shamim", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 03:48:56", created: "2021-09-23", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 14, custId: "hsbn1073", username: "nj-80", name: "nj-80", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 23:34:39", created: "2021-10-02", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 15, custId: "hsbn1080", username: "nj-82", name: "Ujjal mama", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:04", created: "2021-10-07", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 16, custId: "hsbn1090", username: "nj-84", name: "nj-84", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 09:51:55", created: "2021-10-11", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 17, custId: "hsbn1091", username: "nj-85", name: "Julas", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 22:32:52", created: "2021-10-11", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 18, custId: "hsbn11000", username: "nj-514", name: "nj-514", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:28:15", created: "2024-09-07", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 19, custId: "hsbn11027", username: "hsbn11027", name: "Bipul", package: "P-1_10M_500TK-L3", mobile: "00000000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:10", created: "2024-09-12", area: "Nizhori. Chotolahaboi", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 20, custId: "hsbn1109", username: "nj-88", name: "soikot", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 07:56:52", created: "2021-10-18", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 21, custId: "hsbn11092", username: "hsbn11092", name: "Muklis", package: "P-1_10M_500TK-L3", mobile: "01756102137", expDate: "2025-12-20", lastLogout: "2025-12-10 22:03:12", created: "2024-09-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 22, custId: "hsbn11128", username: "hsbn11128", name: "masud", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:08:03", created: "2024-09-22", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 23, custId: "hsbn11129", username: "hsbn11129", name: "masud", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:41:13", created: "2024-09-22", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 24, custId: "hsbn11141", username: "hsbn11141", name: "Jubir", package: "P-1_10M_500TK-L3", mobile: "01743076926", expDate: "2025-12-20", lastLogout: "2025-12-11 12:29:31", created: "2024-09-23", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 25, custId: "hsbn1124", username: "nj-90", name: "soikot", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 03:06:19", created: "2021-10-21", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 26, custId: "hsbn1126", username: "nj-92", name: "Mokles Mama", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:08:03", created: "2021-10-21", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 27, custId: "hsbn11352", username: "hsbn11352", name: "Tara Miya", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-10 19:14:30", created: "2024-10-22", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 28, custId: "hsbn11503", username: "hsbn11503", name: "Shohidul Islam", package: "P-1_10M_500TK-L3", mobile: "01874654200", expDate: "2025-12-20", lastLogout: "2025-12-11 06:12:00", created: "2024-11-10", area: "Nizhori Poschim Bazar", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 29, custId: "hsbn1159", username: "nj-98", name: "Monjul islam", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2026-01-20", lastLogout: "2025-12-11 10:42:14", created: "2021-10-30", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 30, custId: "hsbn11770", username: "hsbn11770", name: "Sifat", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 04:50:53", created: "2024-12-22", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 31, custId: "hsbn11828", username: "hsbn11828", name: "Jannat", package: "P-1_10M_500TK-L3", mobile: "01758268911", expDate: "2025-12-20", lastLogout: "2025-12-11 11:15:19", created: "2024-12-26", area: "Barat", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 32, custId: "hsbn1188", username: "nj-109", name: "Shahid", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 06:02:03", created: "2021-11-12", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 33, custId: "hsbn11966", username: "hsbn11966", name: "Saiful Islam", package: "P-1_10M_500TK-L3", mobile: "01745995149", expDate: "2025-12-20", lastLogout: "2025-12-11 10:02:25", created: "2025-01-17", area: "Borad", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 34, custId: "hsbn11993", username: "hsbn11993", name: "Saiful Isalm", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:29:42", created: "2025-01-22", area: "Borad Krsnara Mor", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 35, custId: "hsbn1420", username: "nj-126", name: "Porimal", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-10 20:48:39", created: "2021-12-31", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 36, custId: "hsbn1425", username: "nj-128", name: "kumrul miya", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 04:26:03", created: "2022-01-04", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 37, custId: "hsbn1432", username: "nj-129", name: "Shutar mill", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:07", created: "2022-01-10", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 38, custId: "hsbn1434", username: "nj-131", name: "Repon", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 02:47:33", created: "2022-01-10", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 39, custId: "hsbn1460", username: "nj-134", name: "nj-134", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:08", created: "2022-01-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 40, custId: "hsbn1461", username: "nj-135", name: "Kumrun naher", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:30", created: "2022-01-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 41, custId: "hsbn1462", username: "nj-136", name: "nj-136", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 06:02:05", created: "2022-01-20", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 42, custId: "hsbn1677", username: "nj-140", name: "Mili", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:04", created: "2022-02-15", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 43, custId: "hsbn1678", username: "nj-141", name: "nj-141", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 04:55:04", created: "2022-02-16", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 44, custId: "hsbn1721", username: "nj-155", name: "Shaheb Ali", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:06:23", created: "2022-03-15", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 45, custId: "hsbn2002", username: "nj-163", name: "Masud Rana", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-12-10 18:03:07", created: "2022-04-09", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 46, custId: "hsbn2028", username: "nj-168", name: "Sohorot", package: "P-1_10M_500TK-L3", mobile: "10171000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:26:44", created: "2022-04-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 47, custId: "hsbn2076", username: "nj-177", name: "nj-177", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:15:17", created: "2022-05-21", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 48, custId: "hsbn2259", username: "nj-185", name: "nj-185", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-12-11 11:07:32", created: "2022-06-03", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 49, custId: "hsbn2318", username: "nj-194", name: "nj-194", package: "P-1_10M_500TK-L3", mobile: "01907719756", expDate: "2025-12-20", lastLogout: "2025-12-10 16:50:29", created: "2022-06-22", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 50, custId: "hsbn2344", username: "nj-201", name: "Rahana akter", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:28:10", created: "2022-06-27", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 51, custId: "hsbn2433", username: "nj-210", name: "Ujjal", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-11-27 07:49:56", created: "2022-07-08", area: "", pop: "bandia-soikot", group: "Mess (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 52, custId: "hsbn2434", username: "nj-211", name: "nj-211", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 03:12:03", created: "2022-07-08", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 53, custId: "hsbn2476", username: "nj-221", name: "Ontor", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 01:10:00", created: "2022-07-22", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 54, custId: "hsbn2528", username: "nj-228", name: "Malek Member er Basa", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:50:29", created: "2022-08-02", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 55, custId: "hsbn2712", username: "nj-239", name: "nj-239", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:49:21", created: "2022-08-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 56, custId: "hsbn2755", username: "nj-247", name: "Azhar", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 07:20:39", created: "2022-09-04", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 57, custId: "hsbn2816", username: "nj-259", name: "nj-259", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 04:10:44", created: "2022-09-22", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 58, custId: "hsbn2841", username: "nj-266", name: "nj-266", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:07:41", created: "2022-10-01", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 59, custId: "hsbn2871", username: "nj-271", name: "Jahid", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-12-05 19:43:37", created: "2022-10-11", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 60, custId: "hsbn2993", username: "nj-277", name: "Asabuddin", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:38:20", created: "2022-11-14", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 61, custId: "hsbn4062", username: "nj-291", name: "Minto", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-11-20", lastLogout: "2025-11-23 04:14:15", created: "2023-03-07", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 62, custId: "hsbn5409", username: "nj-293", name: "Momin", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-10 20:53:37", created: "2023-09-14", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 63, custId: "hsbn6418", username: "nj-304", name: "nj-304", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:15:19", created: "2023-11-21", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 64, custId: "hsbn649979", username: "hsbn649979", name: "Yamin", package: "P-1_10M_500TK-L3", mobile: "01889173845", expDate: "2025-12-20", lastLogout: "2025-12-11 07:24:24", created: "2025-02-09", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 65, custId: "hsbn668", username: "nj-13", name: "nj-13", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:52:48", created: "2021-04-02", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 66, custId: "hsbn671", username: "nj-16", name: "Robbin", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 10:17:05", created: "2021-04-02", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 67, custId: "hsbn677", username: "nj-22", name: "nj-22", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:29:37", created: "2021-04-02", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 68, custId: "hsbn691", username: "nj-33", name: "Rakibul", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:32:38", created: "2021-04-26", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 69, custId: "hsbn702", username: "nj-35", name: "Seddik", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 07:35:50", created: "2021-05-21", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 70, custId: "hsbn7127", username: "nj-318", name: "Rahin", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 09:14:34", created: "2023-12-11", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 71, custId: "hsbn7128", username: "nj-319", name: "Jubaith", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:59:33", created: "2023-12-11", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 72, custId: "hsbn7190", username: "nj-323", name: "Hanif", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 16:50:44", created: "2023-12-17", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 73, custId: "hsbn7203", username: "nj-324", name: "Manik", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:48:30", created: "2023-12-19", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 74, custId: "hsbn7287", username: "nj-329", name: "Md Sani", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-11-20 10:51:19", created: "2023-12-27", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 75, custId: "hsbn7290", username: "nj-330", name: "Md Sumon", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 03:45:07", created: "2023-12-27", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 76, custId: "hsbn7477", username: "nj-346", name: "seishir", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:03", created: "2024-01-18", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 77, custId: "hsbn7503", username: "nj-230", name: "nj-230", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:09", created: "2024-01-23", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 78, custId: "hsbn7579", username: "nj-356", name: "Solama", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:06", created: "2024-02-01", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 79, custId: "hsbn7580", username: "nj-357", name: "nj-357", package: "P-1_10M_500TK-L3", mobile: "01710009990", expDate: "2025-12-20", lastLogout: "2025-12-11 03:21:08", created: "2024-02-01", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 80, custId: "hsbn7979", username: "nj-376", name: "nj-376", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 22:25:28", created: "2024-04-14", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 81, custId: "hsbn8325", username: "nj-379", name: "nj-379", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-12-11 11:15:12", created: "2024-04-28", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 82, custId: "hsbn8380", username: "nj-389", name: "Md.Jahanggir", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-10 21:38:24", created: "2024-05-07", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 83, custId: "hsbn9119", username: "nj-401", name: "nj-401", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:29:29", created: "2024-06-09", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 84, custId: "hsbn912", username: "nj-51", name: "Sufia", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:02", created: "2021-08-07", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 85, custId: "hsbn9120", username: "nj-402", name: "nj-402", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-09 21:50:01", created: "2024-06-09", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 86, custId: "hsbn9252", username: "nj-431", name: "nj-431", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 04:59:46", created: "2024-06-28", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 87, custId: "hsbn9253", username: "nj-432", name: "nj-432", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:07:38", created: "2024-06-28", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 88, custId: "hsbn947", username: "nj-60", name: "Bristy", package: "P-1_10M_500TK-L3", mobile: "01710000000", expDate: "2025-11-20", lastLogout: "2025-10-31 05:43:39", created: "2021-08-23", area: "", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 89, custId: "hsbn9717", username: "nj-447", name: "nj-447", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 11:15:27", created: "2024-07-14", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 90, custId: "hsbn9835", username: "nj-463", name: "nj-463", package: "P-1_10M_500TK-L3", mobile: "01700000000", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:30", created: "2024-07-28", area: "1", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"},
+            {sn: 91, custId: "hsbn9999", username: "nj-999", name: "Test User", package: "P-1_10M_500TK-L3", mobile: "01700009999", expDate: "2025-12-20", lastLogout: "2025-12-11 12:30:30", created: "2024-08-01", area: "Test Area", pop: "bandia-soikot", group: "Home (PPPoE)", netBill: 500, billCycle: "day of 20"}
+        ];
+
+        const itemsPerPage = 50;
+        let currentPage = 1;
+        let filteredData = [...customerData];
+        let totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = `${Math.random() * 50 + 10}px`;
+                particle.style.height = particle.style.width;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100 + 100}%`;
+                particle.style.background = `rgba(255, ${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 0.5 + 0.2})`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${Math.random() * 30 + 20}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        // Search function
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            
+            if (!searchTerm) {
+                filteredData = [...customerData];
+                document.getElementById('resultsInfo').innerHTML = `Showing all ${filteredData.length} locked customer accounts`;
+            } else {
+                filteredData = customerData.filter(customer => 
+                    customer.custId.toLowerCase().includes(searchTerm) ||
+                    customer.name.toLowerCase().includes(searchTerm) ||
+                    customer.username.toLowerCase().includes(searchTerm) ||
+                    customer.mobile.includes(searchTerm)
+                );
+                
+                const resultsCount = filteredData.length;
+                document.getElementById('resultsInfo').innerHTML = 
+                    `Found ${resultsCount} result${resultsCount !== 1 ? 's' : ''} for "<strong>${searchTerm}</strong>"`;
+            }
+            
+            totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            currentPage = 1;
+            loadTableData(currentPage);
+            createPagination();
+            updatePageInfo();
+        }
+
+        // Load table data
+        function loadTableData(page) {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, filteredData.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const customer = filteredData[i];
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><div class="status-lock"><i class="fas fa-lock"></i> Lock</div></td>
+                    <td>${customer.sn}</td>
+                    <td><strong>${customer.custId}</strong></td>
+                    <td>${customer.username}</td>
+                    <td>${customer.name}</td>
+                    <td>${customer.package}</td>
+                    <td>${customer.mobile}</td>
+                    <td>${customer.expDate}</td>
+                    <td>${customer.lastLogout}</td>
+                    <td>${customer.created}</td>
+                    <td>${customer.area || 'N/A'}</td>
+                    <td>${customer.pop}</td>
+                    <td>${customer.group}</td>
+                    <td>৳ ${customer.netBill}</td>
+                    <td>${customer.billCycle}</td>
+                `;
+                
+                // Add animation delay for each row
+                row.style.animationDelay = `${(i - startIndex) * 0.03}s`;
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Create pagination buttons
+        function createPagination() {
+            const paginationDiv = document.getElementById('pagination');
+            paginationDiv.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.classList.add('page-btn');
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i> Prev';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    loadTableData(currentPage);
+                    updatePagination();
+                    updatePageInfo();
+                }
+            };
+            paginationDiv.appendChild(prevBtn);
+            
+            // Page number buttons
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.classList.add('page-btn');
+                if (i === currentPage) pageBtn.classList.add('active');
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    loadTableData(currentPage);
+                    updatePagination();
+                    updatePageInfo();
+                };
+                paginationDiv.appendChild(pageBtn);
+            }
+            
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.classList.add('page-btn');
+            nextBtn.innerHTML = 'Next <i class="fas fa-chevron-right"></i>';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    loadTableData(currentPage);
+                    updatePagination();
+                    updatePageInfo();
+                }
+            };
+            paginationDiv.appendChild(nextBtn);
+        }
+
+        // Update pagination buttons
+        function updatePagination() {
+            const buttons = document.querySelectorAll('.page-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const pageButtons = document.querySelectorAll('.page-btn:not(:first-child):not(:last-child)');
+            pageButtons.forEach((btn, index) => {
+                const pageNum = parseInt(btn.textContent);
+                if (pageNum === currentPage) btn.classList.add('active');
+            });
+        }
+
+        // Update page info
+        function updatePageInfo() {
+            const startIndex = (currentPage - 1) * itemsPerPage + 1;
+            const endIndex = Math.min(currentPage * itemsPerPage, filteredData.length);
+            const total = filteredData.length;
+            
+            document.getElementById('pageInfo').innerHTML = 
+                `Page <strong>${currentPage}</strong> of <strong>${totalPages}</strong> | Showing <strong>${startIndex}-${endIndex}</strong> of <strong>${total}</strong> locked accounts`;
+        }
+
+        // Initialize everything
+        function init() {
+            createParticles();
+            loadTableData(currentPage);
+            createPagination();
+            updatePageInfo();
+            
+            // Search button click event
+            document.getElementById('searchButton').addEventListener('click', performSearch);
+            
+            // Search input enter key event
+            document.getElementById('searchInput').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Add hover effect to table rows
+            document.addEventListener('mouseover', function(e) {
+                if (e.target.closest('.customer-table tr')) {
+                    const row = e.target.closest('.customer-table tr');
+                    row.style.transform = 'scale(1.01)';
+                    row.style.transition = 'all 0.3s ease';
+                }
+            });
+            
+            document.addEventListener('mouseout', function(e) {
+                if (e.target.closest('.customer-table tr')) {
+                    const row = e.target.closest('.customer-table tr');
+                    row.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        // Start the application
+        init();
+    </script>
+</body>
+</html>
